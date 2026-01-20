@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Ассистент - Ваш помощник онлайн</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Лендинг -->
+    <div class="landing">
+        <header class="header">
+            <div class="container">
+                <div class="logo">AI Assistant</div>
+                <nav class="nav">
+                    <a href="#features">Возможности</a>
+                    <a href="#about">О нас</a>
+                    <a href="#contact">Контакты</a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Умный AI-ассистент для вашего бизнеса</h1>
+                <p class="hero-subtitle">Автоматизируйте общение с клиентами и не упускайте ни одной заявки</p>
+                <button class="btn-primary" onclick="openChat()">Начать диалог</button>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>Умный AI</h3>
+                        <p>Искусственный интеллект понимает контекст и задаёт правильные вопросы</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Быстрый ответ</h3>
+                        <p>Мгновенная реакция на запросы клиентов в любое время суток</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Автоматизация</h3>
+                        <p>Все заявки автоматически сохраняются в Google Sheets</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Удобный чат</h3>
+                        <p>Интуитивно понятный интерфейс для комфортного общения</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">Как это работает</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Открываете чат</h3>
+                        <p>Нажимаете на иконку чата в правом нижнем углу</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Общаетесь с AI</h3>
+                        <p>Ассистент задаёт вопросы и собирает информацию</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Получаете результат</h3>
+                        <p>Заявка сохраняется, и мы связываемся с вами</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="cta">
+            <div class="container">
+                <h2 class="cta-title">Готовы попробовать?</h2>
+                <p class="cta-text">Начните общение с нашим AI-ассистентом прямо сейчас</p>
+                <button class="btn-primary" onclick="openChat()">Открыть чат</button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 AI Assistant. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Чат-виджет -->
+    <div id="chat-widget" class="chat-widget">
+        <div id="chat-bubble" class="chat-bubble" onclick="toggleChat()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </div>
+
+        <div id="chat-window" class="chat-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">AI</div>
+                    <div>
+                        <div class="chat-title">AI Ассистент</div>
+                        <div class="chat-status">Онлайн</div>
+                    </div>
+                </div>
+                <button class="chat-close" onclick="toggleChat()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+                <!-- Сообщения будут добавляться через JS -->
+            </div>
+
+            <div id="typing-indicator" class="typing-indicator" style="display: none;">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="chat-input-wrapper">
+                <input 
+                    type="text" 
+                    id="chat-input" 
+                    class="chat-input" 
+                    placeholder="Введите сообщение..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="chat-send" onclick="sendMessage()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
+
